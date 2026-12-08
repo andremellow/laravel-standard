@@ -1,0 +1,84 @@
+<?php
+
+/*
+ * Architecture tests of andremellow/laravel-standard. They check what the
+ * guidelines say and a reviewer would otherwise have to catch by hand.
+ * Do not weaken a rule here to make a change pass: fix the code, or change
+ * the standard itself through a pull request on andremellow/laravel-standard.
+ */
+
+use AndreMellow\LaravelStandard\Standard;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Http\FormRequest;
+
+/**
+ * Every namespace that holds the Laravel folders: each domain module, or App itself.
+ *
+ * @return list<string>
+ */
+function laravelStandardRoots(): array
+{
+    if (! Standard::usesDomains()) {
+        return ['App'];
+    }
+
+    $roots = ['App'];
+
+    foreach (glob(app_path('Domain/*'), GLOB_ONLYDIR) ?: [] as $directory) {
+        $roots[] = 'App\\Domain\\'.basename($directory);
+    }
+
+    return $roots;
+}
+
+arch('debugging calls never ship')
+    ->expect(['dd', 'dump', 'ddd', 'ray', 'var_dump', 'die'])
+    ->not->toBeUsed();
+
+arch('environment values are read through config()')
+    ->expect('env')
+    ->not->toBeUsed();
+
+foreach (laravelStandardRoots() as $root) {
+    arch("{$root}: Actions have one public handle() method")
+        ->expect("{$root}\\Actions")
+        ->classes()
+        ->toHaveMethod('handle')
+        ->not->toHavePublicMethodsBesides(['__construct', 'handle']);
+
+    arch("{$root}: Services are named for their domain")
+        ->expect("{$root}\\Services")
+        ->classes()
+        ->toHaveSuffix('Service');
+
+    arch("{$root}: Models are Eloquent models")
+        ->expect("{$root}\\Models")
+        ->classes()
+        ->toExtend(Model::class);
+
+    arch("{$root}: Enums are enums")
+        ->expect("{$root}\\Enums")
+        ->toBeEnums();
+
+    arch("{$root}: Policies are named Policy")
+        ->expect("{$root}\\Policies")
+        ->classes()
+        ->toHaveSuffix('Policy');
+
+    arch("{$root}: Form Requests extend FormRequest")
+        ->expect("{$root}\\Http\\Requests")
+        ->classes()
+        ->toExtend(FormRequest::class)
+        ->toHaveSuffix('Request');
+
+    arch("{$root}: Controllers are named Controller")
+        ->expect("{$root}\\Http\\Controllers")
+        ->classes()
+        ->toHaveSuffix('Controller');
+
+    arch("{$root}: Jobs are queued")
+        ->expect("{$root}\\Jobs")
+        ->classes()
+        ->toImplement(ShouldQueue::class);
+}

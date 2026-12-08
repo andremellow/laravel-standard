@@ -1,0 +1,30 @@
+{
+    "name": "andremellow/laravel-standard",
+    "description": "Andre Mello's house standard for Laravel applications: Boost guidelines and skills, domain modules, setup command and Pest architecture tests.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "laravel/prompts": "^0.3"
+    },
+    "suggest": {
+        "laravel/boost": "Required in every project: it delivers this package's guidelines and skills to the agents.",
+        "pestphp/pest": "Runs the architecture tests the setup command installs."
+    },
+    "autoload": {
+        "psr-4": {
+            "AndreMellow\\LaravelStandard\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AndreMellow\\LaravelStandard\\LaravelStandardServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
