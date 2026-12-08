@@ -25,7 +25,7 @@ function laravelStandardRoots(): array
 
     $roots = ['App'];
 
-    foreach (glob(app_path('Domain/*'), GLOB_ONLYDIR) ?: [] as $directory) {
+    foreach (glob(Standard::projectPath('app/Domain/*'), GLOB_ONLYDIR) ?: [] as $directory) {
         $roots[] = 'App\\Domain\\'.basename($directory);
     }
 

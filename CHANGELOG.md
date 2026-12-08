@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.2
+
+- `Standard::projectPath()` finds the project root before the application boots, so
+  the architecture tests load under Pest. Reinstall the test from the stub
+  (`tests/Arch/LaravelStandardTest.php`) to pick up the fix.
+
 ## 0.1.1
 
 - `laravel-standard:setup` adds the package to `boost.json` "packages"; Boost
