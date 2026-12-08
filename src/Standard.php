@@ -11,6 +11,8 @@ final class Standard
 
     public const string STANDARD = 'standard';
 
+    public const string PACKAGE = 'andremellow/laravel-standard';
+
     /**
      * @return array{architecture?: string, toscanini?: bool}
      */

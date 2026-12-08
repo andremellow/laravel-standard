@@ -50,6 +50,7 @@ final class SetupCommand extends Command
 
         $this->record(base_path('composer.json'), $architecture, $toscanini);
         $this->installArchitectureTest($files);
+        $this->registerWithBoost(base_path('boost.json'));
 
         $this->components->info("Recorded architecture [{$architecture}] and Toscanini [".($toscanini ? 'yes' : 'no').'].');
         $this->components->bulletList(array_filter([
@@ -77,6 +78,32 @@ final class SetupCommand extends Command
             $path,
             json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).PHP_EOL,
         );
+    }
+
+    /**
+     * Boost reads a third-party package's guidelines only when boost.json
+     * lists it under "packages".
+     */
+    private function registerWithBoost(string $path): void
+    {
+        $config = is_file($path) ? json_decode((string) file_get_contents($path), true) : [];
+
+        if (! is_array($config)) {
+            throw new RuntimeException("{$path} is not valid JSON.");
+        }
+
+        $packages = $config['packages'] ?? [];
+
+        if (in_array(Standard::PACKAGE, $packages, true)) {
+            return;
+        }
+
+        $packages[] = Standard::PACKAGE;
+        sort($packages);
+        $config['packages'] = $packages;
+
+        file_put_contents($path, json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL);
+        $this->components->info('Registered the guidelines in boost.json.');
     }
 
     private function installArchitectureTest(Filesystem $files): void
