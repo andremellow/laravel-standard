@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.4
+
+- The guidelines say how domain factories autoload: a `classmap` entry for
+  `app/Domain/*/database/factories`, because PSR-4 cannot map the lowercase folder.
+
 ## 0.1.3
 
 - The capture skill no longer calls the package private: the repository is public.

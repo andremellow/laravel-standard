@@ -45,6 +45,7 @@ tests/Feature/<Name>/...  and  tests/Unit/<Name>/...
 - Each domain has one `<Name>ServiceProvider`, listed in `bootstrap/providers.php`. Extending `DomainServiceProvider` loads its routes, namespaced views, translations, migrations and console commands, and registers the policies and listeners it declares in `$policies` and `$listen`. Livewire components are registered with `Livewire::addLocation(classNamespace: ...)` in that provider.
 - Migrations keep their timestamped file names, so `php artisan migrate` runs every domain's migrations in date order as if they shared one folder. `php artisan migrate:status` shows the full sequence.
 - Factories live in `database/factories` inside the domain, with the namespace `App\Domain\<Name>\Database\Factories`; the model declares `#[UseFactory(...)]` and the factory declares `$model`.
+- PSR-4 cannot map that lowercase folder on a case-sensitive file system, so `composer.json` autoloads it with `"classmap": ["app/Domain/*/database/factories"]`. Add the entry with the first domain factory: while no folder matches, `composer dump-autoload` fails.
 - Code every domain shares stays in the standard Laravel folders: `app/Models/User.php`, `app/Enums/Permission.php`, `app/Providers`, global middleware, `app/Support`.
 - A domain uses another domain only through that domain's Actions, Services, Contracts and events. It does not write to another domain's tables.
 - Tests stay in `tests/`, mirroring the domains (`tests/Feature/<Name>/...`).
