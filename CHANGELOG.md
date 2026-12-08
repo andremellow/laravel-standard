@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.3
+
+- The capture skill no longer calls the package private: the repository is public.
+
 ## 0.1.2
 
 - `Standard::projectPath()` finds the project root before the application boots, so

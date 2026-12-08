@@ -5,7 +5,7 @@ description: Turn the owner's code-standard feedback into a global rule of andre
 
 # Capture a Laravel standard rule
 
-The standard lives in the private package `andremellow/laravel-standard`. Every Laravel project receives it through Boost, so a rule written there reaches every project and every agent.
+The standard lives in the package `andremellow/laravel-standard`. Every Laravel project receives it through Boost, so a rule written there reaches every project and every agent.
 
 ## When
 
